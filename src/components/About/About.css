@@ -1,0 +1,128 @@
+/* ========================================
+   ABOUT
+   ======================================== */
+
+.about {
+  padding: var(--space-3xl) 0;
+}
+
+.about-container {
+  display: grid;
+  gap: var(--space-2xl);
+}
+
+/* ---------- HEADER ---------- */
+
+.about-header {
+  max-width: 850px;
+}
+
+.section-eyebrow {
+  margin-bottom: var(--space-sm);
+
+  color: var(--color-accent);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-header h2 {
+  margin: 0;
+
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
+/* ---------- CONTENT ---------- */
+
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.6fr);
+  gap: clamp(2.5rem, 6vw, 7rem);
+
+  align-items: start;
+}
+
+.about-text {
+  max-width: 700px;
+}
+
+.about-text p {
+  margin-bottom: var(--space-md);
+
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.75;
+}
+
+.about-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- HIGHLIGHT ---------- */
+
+.about-highlight {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+
+  box-shadow: var(--shadow-sm);
+}
+
+.about-highlight-label {
+  display: block;
+
+  margin-bottom: var(--space-sm);
+
+  color: var(--color-accent);
+
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-highlight p {
+  margin: 0;
+
+  color: var(--color-text);
+
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.03em;
+}
+
+/* ========================================
+   RESPONSIVE
+   ======================================== */
+
+@media (max-width: 800px) {
+  .about {
+    padding: var(--space-2xl) 0;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .about-highlight {
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 600px) {
+  .about-header h2 {
+    font-size: clamp(2.25rem, 11vw, 3.5rem);
+  }
+
+  .about-text p {
+    font-size: 1rem;
+  }
+}
