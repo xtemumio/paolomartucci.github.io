@@ -19,24 +19,23 @@ function About() {
         <div className="about-content">
           <div className="about-text">
             <p>
-              Sono Paolo Martucci, uno sviluppatore software con una forte
-              passione per la tecnologia e per tutto ciò che può essere creato
-              attraverso il software.
+              Sono Paolo Martucci, Software Developer con esperienza nel settore automotive e nello
+              sviluppo di applicazioni Kotlin. Nel mio percorso professionale ho lavorato su sviluppo
+              e manutenzione software, integrazione, testing e miglioramento della qualità del codice.
             </p>
 
             <p>
-              Mi piace affrontare problemi complessi, capire come funzionano le
-              cose e trasformare idee in soluzioni concrete. Nel mio percorso
-              professionale ho maturato esperienza nello sviluppo software,
-              lavorando in particolare su applicazioni e strumenti destinati al
-              settore automotive.
+              Ho maturato esperienza con Kotlin, Python, Git e GitHub, reti CAN e strumenti
+              di automazione. Mi interessa costruire soluzioni affidabili e manutenibili,
+              analizzando i problemi con attenzione e cercando
+              continuamente modi per migliorare il codice e i processi di sviluppo.
             </p>
 
             <p>
-              Sono particolarmente interessato allo sviluppo di nuove
-              tecnologie, all'intelligenza artificiale e al mondo automotive.
-              Considero ogni progetto un'opportunità per imparare qualcosa di
-              nuovo e migliorare continuamente le mie competenze.
+              Lavoro in team secondo metodologie Agile e Scrum
+              e considero ogni progetto un'opportunità per ampliare le mie competenze.
+              Sono particolarmente interessato all'evoluzione del software,
+              all'intelligenza artificiale e alle tecnologie applicate al mondo automotive.
             </p>
           </div>
 
@@ -44,7 +43,9 @@ function About() {
             <span className="about-highlight-label">Il mio approccio</span>
 
             <p>
-              Curiosità, attenzione ai dettagli e miglioramento continuo.
+              Problem solving,
+              attenzione ai dettagli
+              e qualità del codice.
             </p>
           </div>
         </div>

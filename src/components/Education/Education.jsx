@@ -30,10 +30,7 @@ function Education() {
             <p className="education-location">Caserta, Italia</p>
 
             <p className="education-description">
-              Diploma in Informatica e Telecomunicazioni. Un percorso che mi ha
-              permesso di costruire solide basi nel mondo dell'informatica e
-              della tecnologia, alimentando la mia passione per lo sviluppo
-              software.
+              Diploma in Informatica e Telecomunicazioni, con una formazione orientata all'informatica, allo sviluppo software e alle tecnologie di base che hanno contribuito a costruire il mio percorso professionale.
             </p>
           </div>
         </article>

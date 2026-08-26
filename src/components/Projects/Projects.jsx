@@ -1,42 +1,98 @@
-
-import React from "react";
-import { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import "./Projects.css";
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, index, visible }) {
   return (
-    <article className="project-card">
+    <article
+      className={`project-card ${
+        project.featured
+          ? "project-card-featured"
+          : ""
+      } ${visible ? "project-card-visible" : ""}`}
+      style={{
+        "--card-delay": `${index * 120}ms`,
+      }}
+    >
       <div className="project-image">
-        <span>Anteprima progetto</span>
+        <div className="project-image-content">
+          {project.featured && (
+            <span className="project-featured-label">
+              PROGETTO PRINCIPALE
+            </span>
+          )}
+
+          <span className="project-image-title">
+            {project.imageLabel}
+          </span>
+        </div>
       </div>
 
       <div className="project-content">
-        <h3>{project.title}</h3>
+        <div className="project-title-row">
+          <h3>{project.title}</h3>
 
-        <p>{project.description}</p>
+          {project.featured && (
+            <span className="project-status">
+              Professionale
+            </span>
+          )}
+        </div>
+
+        <p className="project-description">
+          {project.description}
+        </p>
 
         <div className="project-technologies">
-          {project.technologies.map((technology) => (
-            <span className="project-tag" key={technology}>
-              {technology}
-            </span>
-          ))}
+          {project.technologies.map(
+            (technology) => (
+              <span
+                className={`project-tag ${
+                  project.featuredTags?.includes(
+                    technology
+                  )
+                    ? "project-tag-featured"
+                    : ""
+                }`}
+                key={technology}
+              >
+                {technology}
+              </span>
+            )
+          )}
         </div>
 
         <div className="project-links">
-          <a
-            href={project.github}
-            aria-label={`GitHub: ${project.title}`}
-          >
-            GitHub
-          </a>
+          {project.github ? (
+            <>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`GitHub: ${project.title}`}
+              >
+                GitHub
+              </a>
 
-          <a
-            href={project.demo}
-            aria-label={`Vedi progetto: ${project.title}`}
-          >
-            Vedi progetto →
-          </a>
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Vedi progetto: ${project.title}`}
+              >
+                Vedi repository →
+              </a>
+            </>
+          ) : (
+            <>
+              <span className="project-private">
+                Progetto professionale
+              </span>
+
+              <span className="project-private">
+                Dettagli tecnici
+              </span>
+            </>
+          )}
         </div>
       </div>
     </article>
@@ -44,218 +100,121 @@ function ProjectCard({ project }) {
 }
 
 function ProjectRow({ projects }) {
-  const sceneRef = useRef(null);
-  const gridRef = useRef(null);
-
-  const [progress, setProgress] = useState(0);
-  const [sceneHeight, setSceneHeight] = useState(null);
-  const [stickyOffset, setStickyOffset] = useState(0);
+  const rowRef = useRef(null);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    function getAnimationDistance() {
-      if (window.innerWidth <= 700) {
-        return Math.round(window.innerHeight * 0.4);
+    const row = rowRef.current;
+
+    if (!row) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setVisible(true);
+          observer.unobserve(row);
+        }
+      },
+      {
+        threshold: 0.15,
       }
+    );
 
-      return Math.round(window.innerHeight * 0.5);
-    }
-
-    function getStickyOffset() {
-      const scene = sceneRef.current;
-
-      if (!scene) return 0;
-
-      const styles = getComputedStyle(scene);
-
-      const value = styles
-        .getPropertyValue("--projects-sticky-offset")
-        .trim();
-
-      return Number.parseFloat(value) || 0;
-    }
-
-    function updateSceneHeight() {
-      const grid = gridRef.current;
-
-      if (!grid) return;
-
-      const rowHeight = grid.offsetHeight;
-      const animationDistance = getAnimationDistance();
-      const offset = getStickyOffset();
-
-      /*
-         IMPORTANTE:
-
-         La scena deve contenere:
-         - l'altezza reale delle card
-         - lo spazio necessario al top sticky
-         - lo spazio necessario per l'animazione
-
-         In questo modo la sticky NON viene rilasciata
-         prima che l'animazione sia completata.
-      */
-
-      setStickyOffset(offset);
-
-      setSceneHeight(
-        rowHeight + offset + animationDistance
-      );
-    }
-
-    updateSceneHeight();
-
-    const resizeObserver = new ResizeObserver(() => {
-      updateSceneHeight();
-    });
-
-    if (gridRef.current) {
-      resizeObserver.observe(gridRef.current);
-    }
-
-    window.addEventListener("resize", updateSceneHeight);
+    observer.observe(row);
 
     return () => {
-      resizeObserver.disconnect();
-      window.removeEventListener(
-        "resize",
-        updateSceneHeight
-      );
+      observer.disconnect();
     };
   }, []);
 
-  useEffect(() => {
-    function updateProgress() {
-      const scene = sceneRef.current;
-      const grid = gridRef.current;
-
-      if (!scene || !grid) return;
-
-      const rect = scene.getBoundingClientRect();
-
-      /*
-         L'animazione inizia quando la scena raggiunge
-         esattamente la posizione sticky.
-
-         Quindi NON parte prima che le card abbiano
-         raggiunto la posizione corretta sotto la navbar.
-      */
-
-      const currentScroll =
-        stickyOffset - rect.top;
-
-      const scrollDistance =
-        scene.offsetHeight -
-        grid.offsetHeight -
-        stickyOffset;
-
-      const rawProgress =
-        scrollDistance > 0
-          ? currentScroll / scrollDistance
-          : 0;
-
-      const safeProgress = Math.min(
-        Math.max(rawProgress, 0),
-        1
-      );
-
-      setProgress(safeProgress);
-    }
-
-    updateProgress();
-
-    window.addEventListener(
-      "scroll",
-      updateProgress,
-      { passive: true }
-    );
-
-    window.addEventListener(
-      "resize",
-      updateProgress
-    );
-
-    return () => {
-      window.removeEventListener(
-        "scroll",
-        updateProgress
-      );
-
-      window.removeEventListener(
-        "resize",
-        updateProgress
-      );
-    };
-  }, [sceneHeight, stickyOffset]);
-
   return (
     <div
-      ref={sceneRef}
-      className="projects-row-scene"
-      style={{
-        "--row-progress": progress,
-        height: sceneHeight
-          ? `${sceneHeight}px`
-          : "auto",
-      }}
+      ref={rowRef}
+      className={`projects-row ${
+        visible
+          ? "projects-row-visible"
+          : ""
+      }`}
     >
-      <div className="projects-row-sticky">
-        <div className="container">
-          <div
-            ref={gridRef}
-            className="projects-row-grid"
-          >
-            {projects.map((project) => (
-              <ProjectCard
-                key={project.title}
-                project={project}
-              />
-            ))}
-          </div>
-        </div>
+      <div className="projects-row-grid">
+        {projects.map(
+          (project, index) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={index}
+              visible={visible}
+            />
+          )
+        )}
       </div>
     </div>
   );
 }
 
 function Projects() {
-  const [columns, setColumns] = useState(3);
+  const [columns, setColumns] = useState(2);
 
   const projects = [
     {
-      title: "Progetto in arrivo",
+      title:
+        "KPI Automation & CAN Control",
+
+      imageLabel:
+        "Python · CAN · Automotive",
+
+      featured: true,
+
       description:
-        "Uno spazio dedicato a un progetto personale che mostrerà tecnologie, idee e soluzioni sviluppate.",
-      technologies: [
-        "React",
-        "JavaScript",
-        "CSS",
-      ],
-      github: "#",
-      demo: "#",
-    },
-    {
-      title: "Software & Automation",
-      description:
-        "Un progetto dedicato allo sviluppo di strumenti software e all'automazione di attività e processi.",
+        "Sviluppo di uno strumento di automazione in Python per trasformare in un processo automatico la misurazione delle KPI delle applicazioni a ogni rilascio. L'applicazione interagisce con l'hardware automotive attraverso la libreria python-CAN, controllando centraline ETM ed ECU tramite Vector e canali CAN virtualizzati.",
+
       technologies: [
         "Python",
-        "Automation",
-        "Git",
+        "python-CAN",
+        "CAN",
+        "Vector",
+        "ETM",
+        "ECU",
+        "Automazione",
       ],
-      github: "#",
-      demo: "#",
+
+      featuredTags: [
+        "Python",
+        "python-CAN",
+        "CAN",
+        "Vector",
+        "ETM",
+        "ECU",
+      ],
+
+      github: null,
     },
+
     {
-      title: "Automotive Project",
+      title:
+        "GitHub Repository Explorer",
+
+      imageLabel:
+        "Kotlin · Android · GitHub API",
+
       description:
-        "Un progetto orientato al mondo automotive e all'integrazione tra software, sistemi e tecnologie elettroniche.",
+        "Applicazione Android sviluppata in Kotlin che consente di autenticarsi tramite GitHub OAuth, visualizzare i propri repository, consultarne dettagli e statistiche ed esplorare il profilo GitHub. Il progetto utilizza Retrofit per le API, Picasso per il caricamento delle immagini e un'architettura MVVM.",
+
       technologies: [
         "Kotlin",
-        "CAN",
-        "Software",
+        "Android",
+        "GitHub OAuth",
+        "Retrofit",
+        "MVVM",
+        "GitHub API",
       ],
-      github: "#",
-      demo: "#",
+
+      featuredTags: [
+        "Kotlin",
+      ],
+
+      github:
+        "https://github.com/xtemumio/GitHubRepo",
     },
   ];
 
@@ -263,10 +222,8 @@ function Projects() {
     function updateColumns() {
       if (window.innerWidth <= 700) {
         setColumns(1);
-      } else if (window.innerWidth <= 1100) {
-        setColumns(2);
       } else {
-        setColumns(3);
+        setColumns(2);
       }
     }
 
@@ -293,12 +250,18 @@ function Projects() {
     i += columns
   ) {
     projectRows.push(
-      projects.slice(i, i + columns)
+      projects.slice(
+        i,
+        i + columns
+      )
     );
   }
 
   return (
-    <section className="projects" id="projects">
+    <section
+      className="projects"
+      id="projects"
+    >
       <div className="container projects-header">
         <p className="section-eyebrow">
           PROGETTI
@@ -311,20 +274,25 @@ function Projects() {
         </h2>
 
         <p className="projects-intro">
-          Una selezione di progetti personali e
-          professionali che rappresentano il mio
-          percorso, le tecnologie che utilizzo e la
-          mia voglia di sperimentare e creare.
+          Una selezione di progetti personali
+          e professionali che raccontano il mio
+          approccio allo sviluppo software,
+          dall'automazione in ambito automotive
+          alle applicazioni Android.
         </p>
       </div>
 
       <div className="projects-rows">
-        {projectRows.map((row, index) => (
-          <ProjectRow
-            key={`project-row-${index}`}
-            projects={row}
-          />
-        ))}
+        <div className="container">
+          {projectRows.map(
+            (row, index) => (
+              <ProjectRow
+                key={`project-row-${index}`}
+                projects={row}
+              />
+            )
+          )}
+        </div>
       </div>
 
       <div className="container">

@@ -8,20 +8,85 @@ function Skills() {
 
   const skills = [
     {
-      title: "Frontend Development",
-      skills: ["HTML", "CSS", "JavaScript", "React"],
+      title: "Kotlin & Android",
+      skills: [
+        {
+          name: "Kotlin",
+          featured: true,
+        },
+        {
+          name: "Kotlin Multiplatform",
+        },
+        {
+          name: "Android",
+        },
+        {
+          name: "Android Studio",
+        },
+        {
+          name: "IntelliJ IDEA",
+        },
+      ],
     },
     {
-      title: "Backend Development",
-      skills: ["Node.js", "API REST", "Database"],
+      title: "Automotive & CAN",
+      skills: [
+        {
+          name: "Reti CAN",
+          featured: true,
+        },
+        {
+          name: "Centraline elettroniche",
+          featured: true,
+        },
+        {
+          name: "Automotive",
+        },
+        {
+          name: "Integrazione hardware",
+        },
+      ],
     },
     {
-      title: "Mobile Development",
-      skills: ["Android", "React Native", "Java"],
+      title: "Python & Qualità",
+      skills: [
+        {
+          name: "Python",
+          featured: true,
+        },
+        {
+          name: "Automazione",
+        },
+        {
+          name: "Kotest",
+        },
+        {
+          name: "MockK",
+        },
+        {
+          name: "SonarQube",
+        },
+      ],
     },
     {
-      title: "Strumenti e Tecnologie",
-      skills: ["Git", "GitHub", "VS Code", "Linux"],
+      title: "Tools & Workflow",
+      skills: [
+        {
+          name: "Git",
+        },
+        {
+          name: "GitHub",
+        },
+        {
+          name: "Jira",
+        },
+        {
+          name: "Code Review",
+        },
+        {
+          name: "Agile / Scrum",
+        },
+      ],
     },
   ];
 
@@ -36,31 +101,53 @@ function Skills() {
       const viewportHeight = window.innerHeight;
 
       /*
-       * La sezione contiene una scena più alta della viewport.
-       * Quando la parte sticky è fissata, lo scroll attraverso
-       * la scena diventa il progresso dell'animazione.
+       * ANIMAZIONE ORIGINALE
+       * NON MODIFICATA
        */
-      const scrollDistance = sceneHeight - viewportHeight;
+
+      const scrollDistance =
+        sceneHeight - viewportHeight;
 
       const currentScroll = -rect.top;
 
       const rawProgress =
-        scrollDistance > 0 ? currentScroll / scrollDistance : 0;
+        scrollDistance > 0
+          ? currentScroll / scrollDistance
+          : 0;
 
-      setProgress(Math.min(Math.max(rawProgress, 0), 1));
+      setProgress(
+        Math.min(
+          Math.max(rawProgress, 0),
+          1
+        )
+      );
     }
 
     updateProgress();
 
-    window.addEventListener("scroll", updateProgress, {
-      passive: true,
-    });
+    window.addEventListener(
+      "scroll",
+      updateProgress,
+      {
+        passive: true,
+      }
+    );
 
-    window.addEventListener("resize", updateProgress);
+    window.addEventListener(
+      "resize",
+      updateProgress
+    );
 
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener(
+        "scroll",
+        updateProgress
+      );
+
+      window.removeEventListener(
+        "resize",
+        updateProgress
+      );
     };
   }, []);
 
@@ -69,21 +156,29 @@ function Skills() {
       ref={sceneRef}
       className="skills-scene"
       id="skills"
-      style={{ "--scroll-progress": progress }}
+      style={{
+        "--scroll-progress": progress,
+      }}
     >
       <div className="skills-sticky">
         <div className="container skills">
           <div className="skills-header">
-            <p className="section-eyebrow">COMPETENZE</p>
+            <p className="section-eyebrow">
+              COMPETENZE
+            </p>
 
             <h2 className="section-title">
-              Le tecnologie con cui lavoro.
+              Le tecnologie con cui
+              <br />
+              lavoro.
             </h2>
 
             <p className="section-description">
-              Nel corso del mio percorso ho acquisito esperienza nello sviluppo
-              di applicazioni e nell'utilizzo di diverse tecnologie e strumenti
-              software.
+              Competenze maturate nello sviluppo
+              software, con un focus particolare
+              su Kotlin, settore automotive,
+              reti CAN, automazione e qualità
+              del codice.
             </p>
           </div>
 
@@ -92,36 +187,64 @@ function Skills() {
               <article
                 className="skill-card"
                 key={category.title}
-                style={{ "--card-index": index }}
+                style={{
+                  "--card-index": index,
+                }}
               >
                 <div className="skill-card-inner">
-                  {/* FACCIATA ANTERIORE */}
+
+                  {/* ========================================
+                     FACCIATA ANTERIORE
+                     ======================================== */}
+
                   <div className="skill-card-face skill-card-front">
                     <h3>{category.title}</h3>
 
                     <div className="skill-tags">
-                      {category.skills.map((skill) => (
-                        <span className="skill-tag" key={skill}>
-                          {skill}
-                        </span>
-                      ))}
+                      {category.skills.map(
+                        (skill) => (
+                          <span
+                            className={`skill-tag ${
+                              skill.featured
+                                ? "skill-tag-featured"
+                                : ""
+                            }`}
+                            key={skill.name}
+                          >
+                            {skill.name}
+                          </span>
+                        )
+                      )}
                     </div>
                   </div>
 
-                  {/* FACCIATA POSTERIORE */}
+                  {/* ========================================
+                     FACCIATA POSTERIORE
+                     ======================================== */}
+
                   <div className="skill-card-face skill-card-back">
-                    <span className="skill-card-back-label">
-                      PAOLO MARTUCCI
-                    </span>
+                    <div className="skill-card-back-content">
+                      <h3>{category.title}</h3>
 
-                    <span className="skill-card-back-symbol">
-                      PM
-                    </span>
-
-                    <span className="skill-card-back-label">
-                      SOFTWARE DEVELOPER
-                    </span>
+                      <div className="skill-tags">
+                        {category.skills.map(
+                          (skill) => (
+                            <span
+                              className={`skill-tag ${
+                                skill.featured
+                                  ? "skill-tag-featured"
+                                  : ""
+                              }`}
+                              key={skill.name}
+                            >
+                              {skill.name}
+                            </span>
+                          )
+                        )}
+                      </div>
+                    </div>
                   </div>
+
                 </div>
               </article>
             ))}

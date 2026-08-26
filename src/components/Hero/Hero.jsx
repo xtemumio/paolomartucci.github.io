@@ -1,4 +1,5 @@
 import React from "react";
+import avatar from "../../assets/images/foto.png";
 import "./Hero.css";
 
 function Hero() {
@@ -15,9 +16,7 @@ function Hero() {
           <h2>Software Developer</h2>
 
           <p className="hero-description">
-            Sviluppatore software con esperienza nello sviluppo di
-            applicazioni mobile e software, appassionato di tecnologia,
-            automotive e innovazione.
+            Software Developer con esperienza nel settore automotive e nello sviluppo di applicazioni Kotlin. Appassionato di tecnologia e sviluppo software, lavoro su soluzioni affidabili e manutenibili, con competenze in Python, Git/GitHub, reti CAN e automazione.
           </p>
 
           <div className="hero-actions">
@@ -33,10 +32,12 @@ function Hero() {
 
         <div className="hero-image-placeholder">
           <div className="hero-avatar">
-            <span>PM</span>
+            <img
+              src={avatar}
+              alt="Paolo Martucci"
+              className="hero-avatar-image"
+            />
           </div>
-
-          <p>Foto professionale</p>
         </div>
       </div>
     </section>

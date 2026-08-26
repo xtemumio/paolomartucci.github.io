@@ -3,15 +3,16 @@ import "./Experience.css";
 
 function Experience() {
   const responsibilities = [
-    "Sviluppo di applicazioni software per il settore automotive",
-    "Sviluppo e manutenzione di applicazioni Kotlin",
-    "Utilizzo di Git e GitHub per il versionamento del codice",
-    "Analisi e risoluzione di bug",
-    "Refactoring e miglioramento della qualità del codice",
-    "Scrittura e manutenzione di test",
-    "Esperienza con reti CAN e centraline elettroniche",
-    "Sviluppo di strumenti Python per automazione e integrazione",
-    "Collaborazione in team secondo metodologia Agile e Scrum",
+    "Sviluppo e manutenzione di applicazioni Kotlin per il progetto del cliente Stellantis nel settore automotive",
+    "Sviluppo di soluzioni software per il cliente Stellantis, con attività su applicazioni, integrazione e gestione del codice",
+    "Utilizzo di Git e GitHub per il versionamento e la gestione del codice",
+    "Analisi, diagnosi e risoluzione di bug sulle applicazioni sviluppate",
+    "Refactoring del codice per migliorarne manutenibilità, stabilità e qualità",
+    "Scrittura di test unitari con Kotest e MockK secondo gli standard di qualità richiesti dal progetto",
+    "Analisi della qualità del codice attraverso SonarQube",
+    "Esperienza con reti CAN e centraline elettroniche, con interfacciamento tra software e hardware automotive",
+    "Sviluppo di strumenti Python per automazione, integrazione e supporto ai processi del progetto",
+    "Collaborazione con il team secondo metodologia Agile e Scrum, partecipando a sprint planning, sviluppo e revisioni periodiche",
   ];
 
   return (
@@ -27,9 +28,11 @@ function Experience() {
           </h2>
 
           <p className="experience-intro">
-            Un percorso professionale che mi ha permesso di lavorare su
-            software e tecnologie legate al mondo automotive, sviluppando
-            competenze tecniche e capacità di collaborazione in team.
+            Software Developer presso NetCom Group, attualmente impegnato
+            su un progetto per il cliente Stellantis nel settore automotive.
+            Mi occupo principalmente di sviluppo e manutenzione software,
+            con particolare attenzione a Kotlin, testing, qualità del codice,
+            integrazione con sistemi elettronici e automazione.
           </p>
         </div>
 
@@ -48,23 +51,36 @@ function Experience() {
             <div className="experience-card">
               <div className="experience-card-header">
                 <div>
-                  <p className="experience-role">Software Developer</p>
+                  <p className="experience-role">
+                    Software Developer
+                  </p>
+
                   <h3>NetCom Group</h3>
-                  <span className="experience-location">Napoli, Italia</span>
+
+                  <span className="experience-location">
+                    Napoli, Italia · Cliente: Stellantis
+                  </span>
                 </div>
 
-                <span className="experience-status">Attuale</span>
+                <span className="experience-status">
+                  Attuale
+                </span>
               </div>
 
               <p className="experience-description">
-                Sviluppo di soluzioni software e strumenti per clienti del
-                settore automotive, lavorando su applicazioni, integrazione e
-                qualità del codice.
+                Nel mio ruolo presso NetCom Group lavoro su un progetto
+                dedicato al cliente Stellantis, operando nello sviluppo e
+                nella manutenzione di applicazioni software per il settore
+                automotive. L'attività comprende sviluppo Kotlin, debugging,
+                testing, refactoring, qualità del codice e integrazione con
+                sistemi elettronici e hardware.
               </p>
 
               <ul className="experience-list">
                 {responsibilities.map((responsibility) => (
-                  <li key={responsibility}>{responsibility}</li>
+                  <li key={responsibility}>
+                    {responsibility}
+                  </li>
                 ))}
               </ul>
             </div>
