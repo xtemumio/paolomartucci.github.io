@@ -1,10 +1,10 @@
 import React from "react";
 import foto from "../../assets/images/foto.webp";
+import { profile } from "../../data/profile";
 import ScrollReveal from "../ScrollReveal/ScrollReveal";
-import { about, profile } from "../../data/portfolio";
 import "./About.css";
 
-function About() {
+function About({ title, t }) {
   return (
     <section className="section" id="about">
       <div className="container">
@@ -18,17 +18,18 @@ function About() {
               alt={profile.name}
             />
 
+            <h2>{title}</h2>
+
             <div className="about-content">
-              <h2>Chi sono</h2>
-              {about.paragraphs.map((text) => (
-                <p key={text}>{text}</p>
+              {t.paragraphs.map((text, index) => (
+                <p key={index}>{text}</p>
               ))}
 
               <dl>
-                {about.details.map(([title, text]) => (
-                  <div key={title}>
-                    <dt>{title}</dt>
-                    <dd>{text}</dd>
+                {t.details.map((detail, index) => (
+                  <div key={index}>
+                    <dt>{detail.title}</dt>
+                    <dd>{detail.text}</dd>
                   </div>
                 ))}
               </dl>

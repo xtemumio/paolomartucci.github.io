@@ -1,9 +1,9 @@
 import React from "react";
-import garageHome from "../../assets/images/garage-home.webp";
-import { profile } from "../../data/portfolio";
+import { profile } from "../../data/profile";
+import PhoneSlides from "./PhoneSlides";
 import "./Hero.css";
 
-function Hero() {
+function Hero({ t }) {
   return (
     <section className="hero" id="home">
       <div className="container hero-container">
@@ -12,33 +12,23 @@ function Hero() {
             Android <span>Developer</span>
           </h1>
 
-          <p className="hero-description">{profile.intro}</p>
+          <p className="hero-description">{t.intro}</p>
 
           <div className="hero-actions">
             <a href="#projects" className="button button-primary">
-              Guarda i progetti
+              {t.projects}
             </a>
             <a
               href={profile.cv}
               download="Paolo_Martucci_CV.pdf"
               className="button"
             >
-              Scarica il CV
+              {t.cv}
             </a>
           </div>
         </div>
 
-        <figure className="hero-figure">
-          <figcaption>Garage, una mia app in Kotlin Multiplatform</figcaption>
-          <div className="phone">
-            <img
-              src={garageHome}
-              width="620"
-              height="1342"
-              alt="Schermata principale di Garage: chilometri, prossima scadenza, spese e consumi di un'auto"
-            />
-          </div>
-        </figure>
+        <PhoneSlides t={t} />
       </div>
     </section>
   );

@@ -21,6 +21,16 @@
       try {
         document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
       } catch {}
+
+      // Lingua: link (?lang=en), poi scelta salvata, poi lingua del browser.
+      let lang = new URLSearchParams(location.search).get("lang");
+      try {
+        lang ||= localStorage.getItem("lang");
+      } catch {}
+      if (lang !== "it" && lang !== "en") {
+        lang = navigator.language.startsWith("it") ? "it" : "en";
+      }
+      document.documentElement.lang = lang;
     </script>
   </head>
 

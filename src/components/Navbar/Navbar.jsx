@@ -1,16 +1,10 @@
 import React, { useEffect, useState } from "react";
-import { profile } from "../../data/portfolio";
+import { profile } from "../../data/profile";
 import "./Navbar.css";
 
-const links = [
-  ["#projects", "Progetti"],
-  ["#experience", "Esperienza"],
-  ["#skills", "Competenze"],
-  ["#about", "Chi sono"],
-  ["#contact", "Contatti"],
-];
+const sections = ["projects", "experience", "skills", "about", "contact"];
 
-function Navbar() {
+function Navbar({ t, lang, onLangChange }) {
   // Il valore iniziale lo mette lo script in index.html.
   const [theme, setTheme] = useState(document.documentElement.dataset.theme);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -32,6 +26,7 @@ function Navbar() {
   }, [menuOpen]);
 
   const isDark = theme === "dark";
+  const isItalian = lang === "it";
 
   return (
     <header className="navbar">
@@ -41,29 +36,16 @@ function Navbar() {
         </a>
 
         <div className="navbar-actions">
-          <button
-            type="button"
-            className="navbar-icon navbar-menu"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? "Chiudi il menu" : "Apri il menu"}
-            aria-expanded={menuOpen}
-            aria-controls="main-navigation"
-          >
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
-            </svg>
-          </button>
-
           <nav
             id="main-navigation"
             className={`navbar-navigation ${menuOpen ? "open" : ""}`}
-            aria-label="Navigazione principale"
+            aria-label={t.label}
           >
             <ul>
-              {links.map(([href, label]) => (
-                <li key={href}>
-                  <a href={href} onClick={() => setMenuOpen(false)}>
-                    {label}
+              {sections.map((id) => (
+                <li key={id}>
+                  <a href={`#${id}`} onClick={() => setMenuOpen(false)}>
+                    {t[id]}
                   </a>
                 </li>
               ))}
@@ -72,9 +54,23 @@ function Navbar() {
 
           <button
             type="button"
+            className="navbar-lang"
+            lang={isItalian ? "en" : "it"}
+            onClick={() => onLangChange(isItalian ? "en" : "it")}
+            aria-label={isItalian ? "EN, switch to English" : "IT, passa all'italiano"}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.600 18.400 12 21c-2.600-2.600-3.800-5.600-3.800-9S9.400 5.600 12 3Z" />
+            </svg>
+            {isItalian ? "EN" : "IT"}
+          </button>
+
+          <button
+            type="button"
             className="navbar-icon"
             onClick={() => setTheme(isDark ? "light" : "dark")}
-            aria-label={isDark ? "Attiva il tema chiaro" : "Attiva il tema scuro"}
+            aria-label={isDark ? t.lightTheme : t.darkTheme}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               {isDark ? (
@@ -85,6 +81,19 @@ function Navbar() {
               ) : (
                 <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
               )}
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            className="navbar-icon navbar-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls="main-navigation"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
             </svg>
           </button>
         </div>

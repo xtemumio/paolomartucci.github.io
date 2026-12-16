@@ -43,6 +43,7 @@
 .navbar-navigation a {
   display: block;
   padding: 0.75rem 0;
+  font-size: 1.25rem;
   color: var(--color-text-secondary);
   transition: color var(--transition);
 }
@@ -60,8 +61,29 @@
   background: none;
 }
 
+.navbar-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.6rem;
+  border-radius: 999px;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.navbar-lang svg {
+  width: 1.2rem;
+}
+
 .navbar-icon svg {
   width: 1.4rem;
+}
+
+.navbar-lang svg,
+.navbar-icon svg {
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -73,7 +95,7 @@
   .navbar-navigation {
     display: block;
     position: static;
-    margin-right: 1rem;
+    margin-right: 0.5rem;
     padding: 0;
     border: 0;
     background: none;
@@ -81,7 +103,11 @@
 
   .navbar-navigation ul {
     display: flex;
-    gap: 1.75rem;
+    gap: clamp(1rem, 2.2vw, 1.75rem);
+  }
+
+  .navbar-navigation a {
+    font-size: 1rem;
   }
 
   .navbar-menu {

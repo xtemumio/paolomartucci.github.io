@@ -1,20 +1,19 @@
 import React from "react";
 import ScrollReveal from "../ScrollReveal/ScrollReveal";
-import { skills } from "../../data/portfolio";
 import "./Skills.css";
 
-function Skills() {
+function Skills({ title, groups }) {
   return (
     <section className="section" id="skills">
       <div className="container">
-        <h2 className="section-title">Competenze</h2>
+        <h2 className="section-title">{title}</h2>
 
         <ScrollReveal>
           <div className="skills-grid">
-            {skills.map((group) => (
-              <div key={group.title}>
+            {groups.map((group, index) => (
+              <div key={index}>
                 <h3>{group.title}</h3>
-                <ul className="tags">
+                <ul>
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
