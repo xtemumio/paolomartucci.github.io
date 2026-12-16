@@ -1,5 +1,6 @@
 import React from "react";
-import avatar from "../../assets/images/foto.png";
+import garageHome from "../../assets/images/garage-home.webp";
+import { profile } from "../../data/portfolio";
 import "./Hero.css";
 
 function Hero() {
@@ -7,38 +8,37 @@ function Hero() {
     <section className="hero" id="home">
       <div className="container hero-container">
         <div className="hero-content">
-          <p className="hero-eyebrow">Portfolio personale</p>
-
           <h1>
-            Ciao, sono <span>Paolo.</span>
+            Android <span>Developer</span>
           </h1>
 
-          <h2>Software Developer</h2>
-
-          <p className="hero-description">
-            Software Developer con esperienza nel settore automotive e nello sviluppo di applicazioni Kotlin. Appassionato di tecnologia e sviluppo software, lavoro su soluzioni affidabili e manutenibili, con competenze in Python, Git/GitHub, reti CAN e automazione.
-          </p>
+          <p className="hero-description">{profile.intro}</p>
 
           <div className="hero-actions">
             <a href="#projects" className="button button-primary">
-              Vedi i miei progetti
+              Guarda i progetti
             </a>
-
-            <a href="#contact" className="button button-secondary">
-              Contattami
+            <a
+              href={profile.cv}
+              download="Paolo_Martucci_CV.pdf"
+              className="button"
+            >
+              Scarica il CV
             </a>
           </div>
         </div>
 
-        <div className="hero-image-placeholder">
-          <div className="hero-avatar">
+        <figure className="hero-figure">
+          <figcaption>Garage, una mia app in Kotlin Multiplatform</figcaption>
+          <div className="phone">
             <img
-              src={avatar}
-              alt="Paolo Martucci"
-              className="hero-avatar-image"
+              src={garageHome}
+              width="620"
+              height="1342"
+              alt="Schermata principale di Garage: chilometri, prossima scadenza, spese e consumi di un'auto"
             />
           </div>
-        </div>
+        </figure>
       </div>
     </section>
   );

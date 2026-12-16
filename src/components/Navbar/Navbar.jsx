@@ -1,247 +1,91 @@
 import React, { useEffect, useState } from "react";
+import { profile } from "../../data/portfolio";
 import "./Navbar.css";
 
-function LinkedinIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true"
-    >
-      <rect
-        x="4"
-        y="4"
-        width="16"
-        height="16"
-        rx="2"
-      />
-      <path d="M8 10v6M8 7.5v.01M12 16v-3.2a2.2 2.2 0 0 1 4.4 0V16M12 10v6" />
-    </svg>
-  );
-}
+const links = [
+  ["#projects", "Progetti"],
+  ["#experience", "Esperienza"],
+  ["#skills", "Competenze"],
+  ["#about", "Chi sono"],
+  ["#contact", "Contatti"],
+];
 
 function Navbar() {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-
-    if (savedTheme) {
-      return savedTheme;
-    }
-
-    // Night mode come default.
-    return "dark";
-  });
-
+  // Il valore iniziale lo mette lo script in index.html.
+  const [theme, setTheme] = useState(document.documentElement.dataset.theme);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    document.documentElement.setAttribute(
-      "data-theme",
-      theme
-    );
-
-    localStorage.setItem("theme", theme);
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Memoria del browser bloccata: il tema vale solo per questa visita.
+    }
   }, [theme]);
 
   useEffect(() => {
-    function handleScroll() {
-      setScrolled(window.scrollY > 20);
-    }
+    if (!menuOpen) return;
+    const onKeyDown = (event) => event.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
 
-    handleScroll();
-
-    window.addEventListener(
-      "scroll",
-      handleScroll
-    );
-
-    return () => {
-      window.removeEventListener(
-        "scroll",
-        handleScroll
-      );
-    };
-  }, []);
-
-  function toggleTheme() {
-    setTheme((currentTheme) =>
-      currentTheme === "light"
-        ? "dark"
-        : "light"
-    );
-  }
-
-  function toggleMenu() {
-    setMenuOpen(
-      (currentState) => !currentState
-    );
-  }
-
-  function closeMenu() {
-    setMenuOpen(false);
-  }
+  const isDark = theme === "dark";
 
   return (
-    <header
-      className={`navbar ${
-        scrolled ? "scrolled" : ""
-      }`}
-    >
-      <div className="navbar-container">
-        <a
-          href="#home"
-          className="navbar-logo"
-          onClick={closeMenu}
-        >
-          Paolo Martucci
+    <header className="navbar">
+      <div className="container navbar-container">
+        <a href="#home" className="navbar-logo" onClick={() => setMenuOpen(false)}>
+          {profile.name}
         </a>
 
-        <div className="navbar-right">
-          <nav
-            id="main-navigation"
-            className={`navbar-navigation ${
-              menuOpen ? "open" : ""
-            }`}
-            aria-label="Navigazione principale"
-          >
-            <ul className="navbar-links">
-              <li>
-                <a
-                  href="#home"
-                  onClick={closeMenu}
-                >
-                  Home
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#about"
-                  onClick={closeMenu}
-                >
-                  Chi sono
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#skills"
-                  onClick={closeMenu}
-                >
-                  Competenze
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#experience"
-                  onClick={closeMenu}
-                >
-                  Esperienza
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#projects"
-                  onClick={closeMenu}
-                >
-                  Progetti
-                </a>
-              </li>
-
-              <li>
-                <a
-                  href="#contact"
-                  onClick={closeMenu}
-                >
-                  Contatti
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* ========================================
-             LINK PROFESSIONALI
-             ======================================== */}
-
-          <div className="navbar-professional-links">
-            <a
-              href="https://www.linkedin.com/in/paolo-martucci-486a14274/"
-              target="_blank"
-              rel="noreferrer"
-              className="navbar-linkedin"
-              aria-label="Profilo LinkedIn"
-              title="LinkedIn"
-            >
-              <LinkedinIcon />
-            </a>
-
-            <a
-              href="/CV_Paolo_Martucci.pdf"
-              download="Paolo_Martucci_CV.pdf"
-              className="navbar-cv"
-            >
-              CV
-              <span>↓</span>
-            </a>
-          </div>
-
-          {/* ========================================
-             DAY / NIGHT TOGGLE
-             ======================================== */}
-
+        <div className="navbar-actions">
           <button
             type="button"
-            className={`theme-toggle ${
-              theme === "dark"
-                ? "theme-toggle-dark"
-                : "theme-toggle-light"
-            }`}
-            onClick={toggleTheme}
-            aria-label={
-              theme === "dark"
-                ? "Attiva modalità giorno"
-                : "Attiva modalità notte"
-            }
-            aria-pressed={theme === "dark"}
-          >
-            <span className="theme-icon theme-icon-day">
-              ☀
-            </span>
-
-            <span className="theme-icon theme-icon-night">
-              ☾
-            </span>
-
-            <span className="theme-thumb">
-              <span className="theme-thumb-icon">
-                {theme === "dark" ? "☾" : "☀"}
-              </span>
-            </span>
-          </button>
-
-          {/* ========================================
-             HAMBURGER
-             ======================================== */}
-
-          <button
-            type="button"
-            className={`menu-toggle ${
-              menuOpen ? "active" : ""
-            }`}
-            onClick={toggleMenu}
-            aria-label={
-              menuOpen
-                ? "Chiudi menu"
-                : "Apri menu"
-            }
+            className="navbar-icon navbar-menu"
+            onClick={() => setMenuOpen(!menuOpen)}
+            aria-label={menuOpen ? "Chiudi il menu" : "Apri il menu"}
             aria-expanded={menuOpen}
             aria-controls="main-navigation"
           >
-            <span></span>
-            <span></span>
-            <span></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d={menuOpen ? "M6 6l12 12M18 6 6 18" : "M4 8h16M4 16h16"} />
+            </svg>
+          </button>
+
+          <nav
+            id="main-navigation"
+            className={`navbar-navigation ${menuOpen ? "open" : ""}`}
+            aria-label="Navigazione principale"
+          >
+            <ul>
+              {links.map(([href, label]) => (
+                <li key={href}>
+                  <a href={href} onClick={() => setMenuOpen(false)}>
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <button
+            type="button"
+            className="navbar-icon"
+            onClick={() => setTheme(isDark ? "light" : "dark")}
+            aria-label={isDark ? "Attiva il tema chiaro" : "Attiva il tema scuro"}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              {isDark ? (
+                <>
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" />
+                </>
+              ) : (
+                <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
+              )}
+            </svg>
           </button>
         </div>
       </div>

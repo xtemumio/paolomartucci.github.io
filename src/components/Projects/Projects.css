@@ -1,587 +1,172 @@
-/* ========================================
-   PROJECTS
-   ======================================== */
-
 .projects {
-  padding: var(--space-3xl) 0;
-  background: var(--color-bg);
+  padding-top: var(--section-space);
 }
 
-/* ========================================
-   HEADER
-   ======================================== */
-
-.projects-header {
-  max-width: 850px;
-  margin-bottom: var(--space-2xl);
-}
-
-.projects-header h2 {
-  margin-bottom: var(--space-md);
-
-  font-size: clamp(2.5rem, 5vw, 5rem);
-  font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.05em;
-}
-
-.projects-intro {
-  max-width: 680px;
-
-  font-size: clamp(
-    1rem,
-    1.5vw,
-    1.15rem
-  );
-
-  line-height: 1.7;
-}
-
-/* ========================================
-   PROJECT ROWS
-   ======================================== */
-
-.projects-rows {
-  width: 100%;
-}
-
-.projects-row {
-  width: 100%;
-}
-
-.projects-row + .projects-row {
-  margin-top: var(--space-md);
-}
-
-.projects-row-grid {
+.garage {
   display: grid;
-
-  grid-template-columns:
-    repeat(
-      2,
-      minmax(0, 1fr)
-    );
-
-  gap: var(--space-md);
+  gap: 2.5rem;
 }
 
-/* ========================================
-   CARD
-   ======================================== */
+.garage-intro {
+  display: grid;
+  gap: 1rem;
+}
 
-.project-card {
-  display: flex;
-  flex-direction: column;
+.garage h3 {
+  color: var(--color-garage);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+}
 
-  min-width: 0;
+.garage-tagline {
+  margin-top: 0.75rem;
+  color: var(--color-text);
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
 
+.garage-desktop {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.garage-phone {
+  position: relative;
+  width: 48%;
+  max-width: 17rem;
+  margin: -12% 1rem 0 auto;
+  border-width: 0.35rem;
+  border-radius: 1.5rem;
+}
+
+.garage figcaption {
+  margin-top: 1.25rem;
+  color: var(--color-text-secondary);
+  font-size: 0.95rem;
+}
+
+.garage-facts {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.garage-facts dt {
+  font-weight: 600;
+}
+
+.garage-facts dd {
+  margin-top: 0.25rem;
+  color: var(--color-text-secondary);
+}
+
+.projects-grid {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: clamp(3.5rem, 8vw, 6rem);
+}
+
+.project {
+  display: grid;
+  height: 100%;
   overflow: hidden;
-
-  background:
-    var(--color-surface);
-
-  border:
-    1px solid
-    var(--color-border);
-
-  border-radius:
-    var(--radius-md);
-
-  box-shadow:
-    var(--shadow-sm);
-
-  opacity: 0;
-
-  transform:
-    translateY(30px);
-
-  transition:
-    opacity 600ms ease,
-    transform 600ms ease,
-    border-color
-      var(--transition-fast),
-    box-shadow
-      var(--transition-fast);
-
-  transition-delay:
-    var(--card-delay);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
-
-/* ========================================
-   CARD REVEAL
-   ======================================== */
-
-.project-card-visible {
-  opacity: 1;
-
-  transform:
-    translateY(0);
-}
-
-/* ========================================
-   FEATURED PROJECT
-   ======================================== */
-
-.project-card-featured {
-  background:
-    linear-gradient(
-      145deg,
-      var(--color-surface),
-      rgba(
-        41,
-        151,
-        255,
-        0.045
-      )
-    );
-
-  border-color:
-    rgba(
-      41,
-      151,
-      255,
-      0.38
-    );
-
-  box-shadow:
-    0 18px 55px
-      rgba(
-        41,
-        151,
-        255,
-        0.08
-      );
-}
-
-.project-card-featured:hover {
-  border-color:
-    var(--color-accent);
-
-  box-shadow:
-    0 22px 65px
-      rgba(
-        41,
-        151,
-        255,
-        0.12
-      );
-}
-
-/* ========================================
-   HOVER
-   ======================================== */
-
-.project-card:hover {
-  transform:
-    translateY(-6px);
-  
-  border-color:
-    var(--color-accent);
-
-  box-shadow:
-    var(--shadow-md);
-}
-
-/* ========================================
-   IMAGE
-   ======================================== */
-
-.project-image {
-  display: flex;
-
-  align-items: center;
-  justify-content: center;
-
-  aspect-ratio:
-    16 / 10;
-
-  padding:
-    var(--space-lg);
-
-  background:
-    linear-gradient(
-      135deg,
-      var(--color-accent-soft),
-      transparent
-    );
-
-  border-bottom:
-    1px solid
-    var(--color-border);
-
-  color:
-    var(--color-accent);
-}
-
-.project-card-featured
-  .project-image {
-  background:
-    linear-gradient(
-      135deg,
-      rgba(
-        41,
-        151,
-        255,
-        0.2
-      ),
-      rgba(
-        41,
-        151,
-        255,
-        0.025
-      )
-    );
-}
-
-.project-image-content {
-  display: flex;
-
-  flex-direction: column;
-
-  align-items: center;
-  justify-content: center;
-
-  gap: 0.65rem;
-
-  text-align: center;
-}
-
-.project-featured-label {
-  color:
-    var(--color-accent);
-
-  font-size: 0.7rem;
-
-  font-weight: 700;
-
-  letter-spacing: 0.12em;
-
-  text-transform:
-    uppercase;
-}
-
-.project-image-title {
-  color:
-    var(--color-accent);
-
-  font-size: 0.85rem;
-
-  font-weight: 650;
-
-  letter-spacing: 0.04em;
-
-  text-transform:
-    uppercase;
-}
-
-/* ========================================
-   CONTENT
-   ======================================== */
 
 .project-content {
   display: flex;
-
-  flex: 1;
-
   flex-direction: column;
-
-  padding:
-    clamp(
-      1.25rem,
-      2vw,
-      1.75rem
-    );
-}
-
-/* ========================================
-   TITLE
-   ======================================== */
-
-.project-title-row {
-  display: flex;
-
   align-items: flex-start;
-
-  justify-content:
-    space-between;
-
-  gap:
-    var(--space-sm);
-
-  margin-bottom:
-    var(--space-sm);
+  gap: 1rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
 }
 
-.project-content h3 {
-  margin: 0;
-
-  color:
-    var(--color-text);
-
-  font-size:
-    1.4rem;
-
-  font-weight:
-    650;
-
-  letter-spacing:
-    -0.03em;
+.project h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
 }
 
-.project-card-featured
-  .project-content h3 {
-  color:
-    var(--color-accent);
+.project-kind {
+  margin-top: -0.6rem;
+  font-size: 0.95rem;
 }
 
-/* ========================================
-   STATUS
-   ======================================== */
-
-.project-status {
-  flex-shrink: 0;
-
-  padding:
-    0.4rem
-    0.65rem;
-
-  background:
-    var(--color-accent-soft);
-
-  border:
-    1px solid
-    rgba(
-      41,
-      151,
-      255,
-      0.24
-    );
-
-  border-radius:
-    999px;
-
-  color:
-    var(--color-accent);
-
-  font-size:
-    0.7rem;
-
-  font-weight:
-    650;
-
-  line-height:
-    1.2;
-}
-
-/* ========================================
-   DESCRIPTION
-   ======================================== */
-
-.project-description {
-  margin-bottom:
-    var(--space-lg);
-
-  line-height:
-    1.65;
-}
-
-/* ========================================
-   TECHNOLOGIES
-   ======================================== */
-
-.project-technologies {
-  display: flex;
-
-  flex-wrap: wrap;
-
-  gap: 0.55rem;
-
-  margin-top: auto;
-
-  margin-bottom:
-    var(--space-lg);
-}
-
-.project-tag {
-  padding:
-    0.45rem
-    0.75rem;
-
-  background:
-    var(--color-surface-elevated);
-
-  border:
-    1px solid
-    var(--color-border);
-
-  border-radius:
-    999px;
-
-  color:
-    var(--color-text-secondary);
-
-  font-size:
-    0.8rem;
-
-  font-weight:
-    500;
-}
-
-.project-tag-featured {
-  background:
-    var(--color-accent-soft);
-
-  border-color:
-    rgba(
-      41,
-      151,
-      255,
-      0.28
-    );
-
-  color:
-    var(--color-accent);
-
-  font-weight:
-    650;
-}
-
-/* ========================================
-   LINKS
-   ======================================== */
-
-.project-links {
-  display: flex;
-
+.project-link {
+  display: inline-flex;
   align-items: center;
-
-  justify-content:
-    space-between;
-
-  gap:
-    var(--space-sm);
-
-  padding-top:
-    var(--space-md);
-
-  border-top:
-    1px solid
-    var(--color-border);
+  min-height: 2.75rem;
+  color: var(--color-accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 
-.project-links a {
-  color:
-    var(--color-accent);
-
-  font-size:
-    0.9rem;
-
-  font-weight:
-    600;
-
-  transition:
-    opacity
-      var(--transition-fast),
-    transform
-      var(--transition-fast);
+/* Il punteggio su un campo da padel blu: righe bianche e rete al centro. */
+.scoreboard {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  place-items: center;
+  min-height: 13rem;
+  background: #1b56c9;
+  color: #ffffff;
+  font-size: clamp(4.5rem, 12vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
-.project-links a:hover {
-  opacity: 0.75;
-
-  transform:
-    translateX(2px);
+.scoreboard::before {
+  content: "";
+  position: absolute;
+  inset: 1.25rem;
+  border: 2px solid rgba(255, 255, 255, 0.55);
 }
 
-.project-private {
-  color:
-    var(--color-text-tertiary);
-
-  font-size:
-    0.8rem;
-
-  font-weight:
-    500;
+.scoreboard::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(50% - 2px);
+  width: 4px;
+  background: #d6f24a;
 }
 
-/* ========================================
-   SCROLL HINT
-   ======================================== */
-
-.projects-scroll-hint {
-  margin-top:
-    var(--space-lg);
-
-  color:
-    var(--color-text-tertiary);
-
-  font-size:
-    0.9rem;
-}
-
-/* ========================================
-   RESPONSIVE
-   ======================================== */
-
-@media (max-width: 700px) {
-  .projects {
-    padding:
-      var(--space-2xl)
-      0;
+@media (min-width: 800px) {
+  .garage-intro {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: end;
   }
 
-  .projects-header {
-    margin-bottom:
-      var(--space-xl);
+  .garage-stage {
+    position: relative;
+    padding: 0 6rem 4rem 0;
   }
 
-  .projects-header h2 {
-    font-size:
-      clamp(
-        2.25rem,
-        11vw,
-        3.5rem
-      );
+  .garage-phone {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    margin: 0;
+    border-radius: 2rem;
   }
 
-  .projects-row-grid {
-    grid-template-columns:
-      1fr;
+  .garage-facts {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
   }
 
-  .projects-row + .projects-row {
-    margin-top:
-      var(--space-md);
+  .projects-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .project-image {
-    aspect-ratio:
-      16 / 9;
+  .projects-grid > :first-child {
+    grid-column: 1 / -1;
   }
 
-  .project-title-row {
-    flex-direction:
-      column;
-  }
-
-  .project-status {
-    align-self:
-      flex-start;
-  }
-}
-
-/* ========================================
-   REDUCED MOTION
-   ======================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .project-card:hover {
-    transform: none;
+  .project-wide {
+    grid-template-columns: 1fr 1fr;
   }
 }

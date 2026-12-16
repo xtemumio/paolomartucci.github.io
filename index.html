@@ -1,13 +1,27 @@
 <!doctype html>
-<html lang="it">
+<html lang="it" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paolo Martucci | Android Developer</title>
     <meta
       name="description"
-      content="Portfolio personale di Paolo Martucci, Software Developer."
+      content="Paolo Martucci, Android Developer: oltre 3 anni in Kotlin tra pagamenti digitali e automotive. Progetti, esperienza e contatti."
     />
-    <title>Paolo Martucci | Software Developer</title>
+    <link rel="canonical" href="https://paolomartucci.it/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://paolomartucci.it/" />
+    <meta property="og:title" content="Paolo Martucci | Android Developer" />
+    <meta property="og:description" content="Oltre 3 anni in Kotlin tra pagamenti digitali e automotive." />
+    <meta property="og:image" content="https://paolomartucci.it/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Prima del primo disegno, così chi usa il tema chiaro non vede un lampo scuro.
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem("theme") || "dark";
+      } catch {}
+    </script>
   </head>
 
   <body>
